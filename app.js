@@ -1,9 +1,10 @@
 import express from "express";
 import { middleare } from "./middleware/middleware.js";
+import { createGenresRouter } from "./routes/genres.routes.js";
 import { createMovieRouter } from "./routes/movie.routes.js";
 import { createSeedRouter } from "./routes/seed.routes.js";
 
-export const createApp = ({ moviesModel }) => {
+export const createApp = ({ moviesModel, genresModel }) => {
   const PORT = process.env.PORT || 1313;
 
   const jsonParser = express.json();
@@ -18,11 +19,13 @@ export const createApp = ({ moviesModel }) => {
   const seedRouter = createSeedRouter();
   //const watchlistRouter = createWatchlistRouter({ watchlistModel });
   //const reviewsRouter = createReviewsRouter({ reviewsModel });
-  //const genresRouter = createGenresRouter({ genresModel });
+  const genresRouter = createGenresRouter({ genresModel });
   //const authRouter = createAuthRouter({ usersModel });
   //const personalRouter = createPersonalRouter({ personalModel });
 
   app.use("/movies", jsonParser, moviesRouter);
+
+  app.use("/genres", jsonParser, genresRouter);
 
   app.use("/seed", seedRouter);
 
