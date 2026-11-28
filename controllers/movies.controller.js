@@ -30,6 +30,7 @@ export class MoviesController {
       duration: query.duration,
       genre: query.genre,
     });
+    // PERF: get movie by persons (movie_persons)
     if (!movie)
       return res
         .status(404)
