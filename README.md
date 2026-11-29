@@ -49,6 +49,14 @@ MoviesApi/
 - **Docker** & **Docker Compose** (for the database)
 - **pnpm** (or npm/yarn)
 
+#### Optional
+
+- Posting from darrenburns
+
+```bash
+https://github.com/darrenburns/posting
+```
+
 ### 1. Clone & install
 
 ```bash
@@ -61,15 +69,8 @@ pnpm install
 
 Create a `.env` file in the project root:
 
-```env
-MYSQL_HOST=localhost
-MYSQL_PORT=3306
-MYSQL_ROOT_PASSWORD=rootpassword
-MYSQL_DATABASE=movie_api_db
-MYSQL_USER=movieuser
-MYSQL_PASSWORD=moviepassword
-PMA_PORT=8080
-PORT=1313
+```
+cp .env .env.example
 ```
 
 ### 3. Start the database
@@ -92,84 +93,17 @@ GET /seed
 pnpm dev
 ```
 
-The API starts on **<http://localhost:1313>** (or whatever `PORT` you set).
-
 ## API Endpoints
 
-All routes are prefixed with `/movies`.
+- /movies
+- /genres
+- /watchlist
+- /reviews
+- /auth
+- /personal
+- /seed
 
-| Method   | Endpoint      | Description                              |
-| -------- | ------------- | ---------------------------------------- |
-| `GET`    | `/movies`     | List all movies (supports query filters) |
-| `GET`    | `/movies/:id` | Get a single movie by UUID               |
-| `POST`   | `/movies`     | Create a new movie                       |
-| `PATCH`  | `/movies/:id` | Partially update a movie                 |
-| `DELETE` | `/movies/:id` | Delete a movie                           |
-
-### Query Filters (`GET /movies`)
-
-| Param      | Type   | Example         | Behavior                               |
-| ---------- | ------ | --------------- | -------------------------------------- |
-| `genre`    | string | `?genre=Action` | Filter by genre (joins `genres` table) |
-| `year`     | int    | `?year=1994`    | Exact year match                       |
-| `rate`     | float  | `?rate=8.5`     | Minimum rating (`>=`)                  |
-| `duration` | int    | `?duration=142` | Exact duration match                   |
-
-### Request Body (POST / PATCH)
-
-Validated with Zod. All fields required on `POST`; any subset accepted on `PATCH`.
-
-```json
-{
-  "title": "Inception",
-  "year": 2010,
-  "director": "Christopher Nolan",
-  "duration": 148,
-  "rate": 8.8,
-  "poster": "https://example.com/poster.jpg",
-  "genre": ["Action", "Adventure", "Sci-Fi"]
-}
-```
-
-#### Field constraints
-
-| Field      | Type     | Rules                                                      |
-| ---------- | -------- | ---------------------------------------------------------- |
-| `title`    | string   | min length 1                                               |
-| `year`     | integer  | 1900 – current year                                        |
-| `director` | string   | min length 1                                               |
-| `duration` | integer  | positive                                                   |
-| `rate`     | number   | 0 – 10                                                     |
-| `poster`   | string   | valid URL                                                  |
-| `genre`    | string[] | `Action`, `Comedy`, `Drama`, `Horror`, `Sci-Fi`, `Romance` |
-
-### Response Examples
-
-**200 – Single movie**
-
-```json
-{
-  "id": "a1b2c3d4-...",
-  "title": "The Dark Knight",
-  "year": 2008,
-  "director": "Christopher Nolan",
-  "duration": 152,
-  "poster": "https://...",
-  "rate": 9.0
-}
-```
-
-**400 – Validation error**
-
-```json
-{ "message": "..." }
-```
-
-**404 – Not found**
-
-```json
-{ "success": false, "message": "Movie not found" }
-```
+To check all the endpoints use the documentation inside the file .posting/ to check the parameters, body or query and what the calls brings.
 
 ## Database Schema
 

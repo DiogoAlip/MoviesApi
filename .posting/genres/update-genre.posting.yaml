@@ -1,0 +1,12 @@
+name: update genre
+method: PATCH
+url: ${API_URL}:${API_PORT}/genres/:id
+body:
+  content: |-
+    {
+      "name": "TestTesting"
+    }
+  content_type: application/json
+path_params:
+  - name: id
+    value: "22"

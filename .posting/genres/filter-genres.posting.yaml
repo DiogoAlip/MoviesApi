@@ -1,0 +1,5 @@
+name: filter genres
+url: ${API_URL}:${API_PORT}/genres
+params:
+  - name: name
+    value: riller

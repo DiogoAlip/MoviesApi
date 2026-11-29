@@ -35,17 +35,11 @@ export const createApp = ({
   const personalRouter = createPersonalRouter({ personalModel });
 
   app.use("/movies", jsonParser, moviesRouter);
-
   app.use("/genres", jsonParser, genresRouter);
-
   app.use("/watchlist", jsonParser, watchlistRouter);
-
   app.use("/reviews", jsonParser, reviewsRouter);
-
   app.use("/auth", jsonParser, authRouter);
-
   app.use("/personal", jsonParser, personalRouter);
-
   app.use("/seed", seedRouter);
 
   app.listen(PORT, (error) => {

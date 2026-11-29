@@ -1,0 +1,10 @@
+name: add genre
+method: POST
+url: ${API_URL}:${API_PORT}/genres
+body:
+  content: |-
+    {
+      "name": "Testing",
+      "description": "This is Just a Test Body"
+    }
+  content_type: application/json

@@ -1,0 +1,2 @@
+name: all watchlists
+url: ${API_URL}:${API_PORT}/watchlist

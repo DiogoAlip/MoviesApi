@@ -1,0 +1,5 @@
+name: genres
+url: ${API_URL}:${API_PORT}/genres/:id
+path_params:
+  - name: id
+    value: "12"

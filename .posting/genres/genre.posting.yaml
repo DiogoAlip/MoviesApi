@@ -1,0 +1,8 @@
+name: genre
+method: DELETE
+url: ${API_URL}:${API_PORT}/genres/:id
+body:
+  multipart: []
+path_params:
+  - name: id
+    value: "22"

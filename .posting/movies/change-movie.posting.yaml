@@ -1,0 +1,12 @@
+name: change movie
+method: PATCH
+url: ${API_URL}:${API_PORT}/movies/:id
+body:
+  content: |-
+    {
+      "genre": ["Thriller", "Drama"]
+    }
+  content_type: application/json
+path_params:
+  - name: id
+    value: "65"

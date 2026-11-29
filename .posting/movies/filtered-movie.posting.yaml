@@ -1,0 +1,13 @@
+name: filtered movie
+url: ${API_URL}:${API_PORT}/movies
+params:
+  - name: duration
+    value: "142"
+  - name: rate
+    value: "8.7"
+  - name: year
+    value: "1994"
+  - name: genre
+    value: Drama
+  - name: title
+    value: sha

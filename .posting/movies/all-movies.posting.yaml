@@ -1,0 +1,2 @@
+name: all movies
+url: ${API_URL}:${API_PORT}/movies

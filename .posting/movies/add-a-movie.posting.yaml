@@ -1,0 +1,6 @@
+name: add a movie
+method: POST
+url: ${API_URL}:${API_PORT}/movies
+body:
+  content: "{\n    \"title\": \"Fight Club\",\n    \"year\": 1999,\n    \"synopsis\": \"Guys that like fight\",\n    \"duration\": 139,\n    \"rate\": 8.8,\n    \"poster\": \n \"https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_FMjpg_UX1066_.jpg\",\n    \"genre\": [\"Drama\", \"Thriller\"]\n}"
+  content_type: application/json

@@ -1,0 +1,7 @@
+name: a movie
+description: delete a movie
+method: DELETE
+url: ${API_URL}:${API_PORT}/movies/:id
+path_params:
+  - name: id
+    value: "64"
