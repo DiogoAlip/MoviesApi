@@ -16,7 +16,7 @@ export const createApp = ({
   usersModel,
   personalModel,
 }) => {
-  const PORT = process.env.PORT || 1313;
+  const PORT = process.env.API_PORT;
 
   const jsonParser = express.json();
 

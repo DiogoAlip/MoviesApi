@@ -3,11 +3,13 @@ import { createConnection } from "mysql2/promise";
 
 export const DbConection = async (obj = {}) => {
   return await createConnection({
-    host: process.env.MYSQL_HOST || "localhost",
-    user: "root",
-    port: process.env.MYSQL_PORT || 3306,
-    password: process.env.MYSQL_ROOT_PASSWORD || "rootpassword",
-    database: process.env.MYSQL_DATABASE || "movie_api_db",
+    host: process.env.MYSQL_HOST,
+    // user: "root",
+    // password: process.env.MYSQL_ROOT_PASSWORD,
+    port: process.env.MYSQL_PORT,
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
     namedPlaceholders: false,
     ...obj,
   });
