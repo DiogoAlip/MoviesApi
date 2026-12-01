@@ -27,6 +27,9 @@ export class GenresModel {
   }
 
   static async createGenre(genre) {
+    const existingGenre = await this.getAllGenres({ name: genre.name });
+    if (existingGenre.length > 0) return null;
+
     await connection.query(
       "INSERT INTO genres (name, description) VALUES (?, ?);",
       [genre.name, genre.description],

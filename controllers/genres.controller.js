@@ -42,6 +42,10 @@ export class GenresController {
       return res.status(400).json({ success: false, message: error.message });
 
     const newGenre = await this.genresModel.createGenre(req.body);
+    if (!newGenre)
+      res
+        .status(400)
+        .json({ success: false, message: "Another Genre have the same name" });
     res.status(201).json({
       success: true,
       message: "Genre created successfully",
