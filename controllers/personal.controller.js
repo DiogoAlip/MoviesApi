@@ -9,8 +9,8 @@ export class PersonalController {
   }
 
   getAllPersonal = async (req, res) => {
-    const { name, country } = req.query; //PERF: get personal by movie (movie_persons)
-    const persons = await this.personalModel.getAllPersonal({ name, country }); //PERF: movies:true to return movies too
+    const { name, country } = req.query;
+    const persons = await this.personalModel.getAllPersonal({ name, country });
 
     res.status(200).json({
       success: true,

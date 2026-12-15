@@ -28,7 +28,7 @@ export class WatchlistModel {
        ${whereClause}
        ORDER BY w.created_at DESC;`,
       params,
-    ); //PERF: it should return the entire movies
+    );
     return result;
   }
 

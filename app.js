@@ -1,5 +1,5 @@
 import express from "express";
-import { middleare } from "./middleware/middleware.js";
+import { middleware } from "./middleware/middleware.js";
 import { createGenresRouter } from "./routes/genres.routes.js";
 import { createMovieRouter } from "./routes/movie.routes.js";
 import { createSeedRouter } from "./routes/seed.routes.js";
@@ -24,7 +24,7 @@ export const createApp = ({
 
   app.disable("x-powered-by");
 
-  app.use(middleare);
+  app.use(middleware);
 
   const moviesRouter = createMovieRouter({ moviesModel });
   const seedRouter = createSeedRouter();
