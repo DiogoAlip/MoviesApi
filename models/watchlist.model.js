@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { DbConection } from "../config/db.js";
 
-const connection = await DbConection();
+const connection = DbConection();
 
 export class WatchlistModel {
   static async getAllWatchlists({ user_id, movie_id } = {}) {

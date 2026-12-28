@@ -6,7 +6,7 @@ import {
 } from "node:crypto";
 import { DbConection } from "../config/db.js";
 
-const connection = await DbConection();
+const connection = DbConection();
 
 const hashPassword = (password) => {
   const salt = randomBytes(16).toString("hex");

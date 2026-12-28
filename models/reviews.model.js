@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { DbConection } from "../config/db.js";
 
-const connection = await DbConection();
+const connection = DbConection();
 
 export class ReviewsModel {
   static async getAllReviews({ movie_id, user_id, rating } = {}) {

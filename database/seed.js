@@ -6,9 +6,7 @@ export async function seed() {
   let conexion;
 
   try {
-    conexion = await DbConection({
-      multipleStatements: true,
-    });
+    conexion = DbConection();
 
     const rutaArchivo = join(import.meta.dirname, "database.sql");
     const sqlQuery = readFileSync(rutaArchivo, "utf8");

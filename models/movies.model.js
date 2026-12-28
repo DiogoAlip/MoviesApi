@@ -1,6 +1,6 @@
 import { DbConection } from "../config/db.js";
 
-const connection = await DbConection();
+const connection = DbConection();
 
 export class MoviesModel {
   static async getAllMovies(req) {
