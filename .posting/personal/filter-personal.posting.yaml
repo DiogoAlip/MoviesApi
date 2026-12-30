@@ -1,0 +1,7 @@
+name: Filter Personal
+url: ${API_URL}:${API_PORT}/personal
+params:
+  - name: name
+    value: Christopher Nolan
+  - name: country
+    value: United Kingdom

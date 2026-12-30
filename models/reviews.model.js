@@ -4,7 +4,13 @@ import { DbConection } from "../config/db.js";
 const connection = DbConection();
 
 export class ReviewsModel {
-  static async getAllReviews({ movie_id, user_id, rating } = {}) {
+  static async getAllReviews({
+    movie_id,
+    user_id,
+    rating,
+    limit,
+    offset,
+  } = {}) {
     const conditions = [];
     const params = [];
 
@@ -23,6 +29,8 @@ export class ReviewsModel {
       params.push(rating);
     }
 
+    params.push(limit, offset);
+
     const whereClause =
       conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
 
@@ -31,7 +39,7 @@ export class ReviewsModel {
        FROM reviews r
        LEFT JOIN users u ON u.id = r.user_id
        ${whereClause}
-       ORDER BY r.created_at DESC;`,
+       ORDER BY r.created_at DESC LIMIT ? OFFSET ?;`,
       params,
     );
     return result;

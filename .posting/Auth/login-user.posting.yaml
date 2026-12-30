@@ -1,0 +1,10 @@
+name: Login User
+method: POST
+url: ${API_URL}:${API_PORT}/auth/login
+body:
+  content: |-
+    {
+    "email": "diogoalipazaga@gmail.com",
+    "password": "Diogo_5pace"
+    }
+  content_type: application/json

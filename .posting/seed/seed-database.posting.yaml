@@ -1,0 +1,2 @@
+name: Seed Database
+url: ${API_URL}:${API_PORT}/seed

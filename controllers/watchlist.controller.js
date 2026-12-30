@@ -12,7 +12,7 @@ export class WatchlistController {
   }
 
   getAllWatchlists = async (req, res) => {
-    const { user_id, movie_id } = req.query;
+    const { user_id, movie_id, limit, offset } = req.query;
 
     if (user_id && !isValidUuid(user_id)) {
       return res
@@ -23,6 +23,8 @@ export class WatchlistController {
     const watchlists = await this.watchlistModel.getAllWatchlists({
       user_id,
       movie_id: movie_id ? Number(movie_id) : undefined,
+      limit: parseInt(limit) || undefined,
+      offset: parseInt(offset) || undefined,
     });
 
     res.status(200).json({

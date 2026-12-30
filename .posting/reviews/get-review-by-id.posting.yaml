@@ -1,0 +1,5 @@
+name: Get Review By ID
+url: ${API_URL}:${API_PORT}/reviews/:id
+path_params:
+  - name: id
+    value: 7d2e4183-0193-11f2-991f-02f41a0f5e40

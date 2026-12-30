@@ -3,7 +3,7 @@ import { DbConection } from "../config/db.js";
 const connection = DbConection();
 
 export class PersonalModel {
-  static async getAllPersonal({ name, country } = {}) {
+  static async getAllPersonal({ name, country, limit = 10, offset = 0 } = {}) {
     const conditions = [];
     const params = [];
 
@@ -16,7 +16,7 @@ export class PersonalModel {
       conditions.push("country LIKE ?");
       params.push(`%${country}%`);
     }
-
+    params.push(limit, offset);
     const whereClause =
       conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
 
@@ -24,7 +24,7 @@ export class PersonalModel {
       `SELECT id, name, country, birthdate, deathdate, biography, photo
        FROM persons
        ${whereClause}
-       ORDER BY name ASC;`,
+       ORDER BY name ASC LIMIT ? OFFSET ?;`,
       params,
     );
     return result;

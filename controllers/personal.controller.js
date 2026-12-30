@@ -9,8 +9,13 @@ export class PersonalController {
   }
 
   getAllPersonal = async (req, res) => {
-    const { name, country } = req.query;
-    const persons = await this.personalModel.getAllPersonal({ name, country });
+    const { name, country, limit, offset } = req.query;
+    const persons = await this.personalModel.getAllPersonal({
+      name,
+      country,
+      limit: parseInt(limit) || undefined,
+      offset: parseInt(offset) || undefined,
+    });
 
     res.status(200).json({
       success: true,
@@ -40,6 +45,14 @@ export class PersonalController {
     if (error) {
       return res.status(400).json({ success: false, message: error.message });
     }
+
+    const personalExits = await this.personalModel.getAllPersonal({
+      name: req.body.name,
+    });
+    if (personalExits)
+      return res
+        .status(409)
+        .json({ success: false, message: `"${req.body.name}" already exists` });
 
     const newPerson = await this.personalModel.createPersonal(req.body);
     res.status(201).json({

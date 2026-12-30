@@ -1,0 +1,6 @@
+name: Delete Personal
+method: DELETE
+url: ${API_URL}:${API_PORT}/personal/:id
+path_params:
+  - name: id
+    value: "15"

@@ -38,8 +38,8 @@ export class MoviesModel {
       params.push(req.duration);
     }
 
-    params.push(req.limit ?? 20);
-    params.push(req.offset ?? 0);
+    params.push(parseInt(req.limit) || 20);
+    params.push(parseInt(req.offset) || 0);
 
     const [result] = await connection.query(
       `

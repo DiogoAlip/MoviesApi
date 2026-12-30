@@ -4,7 +4,12 @@ import { DbConection } from "../config/db.js";
 const connection = DbConection();
 
 export class WatchlistModel {
-  static async getAllWatchlists({ user_id, movie_id } = {}) {
+  static async getAllWatchlists({
+    user_id,
+    movie_id,
+    limit = 10,
+    offset = 0,
+  } = {}) {
     const conditions = [];
     const params = [];
 
@@ -18,6 +23,8 @@ export class WatchlistModel {
       params.push(movie_id);
     }
 
+    params.push(limit, offset);
+
     const whereClause =
       conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
 
@@ -26,7 +33,7 @@ export class WatchlistModel {
        FROM watchlists w
        LEFT JOIN movies m ON m.id = w.movie_id
        ${whereClause}
-       ORDER BY w.created_at DESC;`,
+       ORDER BY w.created_at DESC LIMIT ? OFFSET ?;`,
       params,
     );
     return result;

@@ -1,0 +1,6 @@
+name: Delete User
+method: DELETE
+url: ${API_URL}:${API_PORT}/auth/users/:id
+path_params:
+  - name: id
+    value: 30ceb30c-5bc4-42bf-ad61-f8fc47a07bf0

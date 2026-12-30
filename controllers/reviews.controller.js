@@ -12,7 +12,7 @@ export class ReviewsController {
   }
 
   getAllReviews = async (req, res) => {
-    const { movie_id, user_id, rating } = req.query;
+    const { movie_id, user_id, rating, limit, offset } = req.query;
 
     if (user_id && !isValidUuid(user_id)) {
       return res
@@ -24,6 +24,8 @@ export class ReviewsController {
       movie_id: movie_id ? Number(movie_id) : undefined,
       user_id,
       rating: rating !== undefined ? Number(rating) : undefined,
+      limit: parseInt(limit) || undefined,
+      offset: parseInt(offset) || undefined,
     });
 
     res.status(200).json({

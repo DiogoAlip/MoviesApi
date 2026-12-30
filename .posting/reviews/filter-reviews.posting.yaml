@@ -1,0 +1,9 @@
+name: Filter Reviews
+url: ${API_URL}:${API_PORT}/reviews
+params:
+  - name: movie_id
+    value: "2"
+  - name: user_id
+    value: 7d2e4183-0193-11f2-991f-02f41a0f5e40
+  - name: rating
+    value: "8.5"

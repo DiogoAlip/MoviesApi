@@ -1,0 +1,12 @@
+name: Update Watchlist
+method: PATCH
+url: ${API_URL}:${API_PORT}/watchlist/:id
+body:
+  content: |-
+    {
+      "movie_id": 3
+    }
+  content_type: application/json
+path_params:
+  - name: id
+    value: 7d2e4183-0193-11f2-991f-02f41a0f5e40

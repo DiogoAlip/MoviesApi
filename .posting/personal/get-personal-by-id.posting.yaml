@@ -1,0 +1,5 @@
+name: Get Personal By ID
+url: ${API_URL}:${API_PORT}/personal/:id
+path_params:
+  - name: id
+    value: "1"

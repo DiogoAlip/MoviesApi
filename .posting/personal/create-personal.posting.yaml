@@ -1,0 +1,14 @@
+name: Create Personal
+method: POST
+url: ${API_URL}:${API_PORT}/personal
+body:
+  content: |-
+    {
+      "name": "Denis Villeneuve",
+      "country": "Canada",
+      "birthdate": "1967-10-03",
+      "deathdate": null,
+      "biography": "Canadian filmmaker known for acclaimed sci-fi and thriller films such as Arrival, Blade Runner 2049, and Dune.",
+      "photo": "https://m.media-amazon.com/images/M/MV5BMTkzNzM4ODQzMV5BMl5BanBnXkFtZTgwMzM0MzM2MDI@._V1_.jpg"
+    }
+  content_type: application/json

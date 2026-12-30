@@ -1,0 +1,10 @@
+name: Create Watchlist
+method: POST
+url: ${API_URL}:${API_PORT}/watchlist
+body:
+  content: |-
+    {
+      "user_id": "7d2e4183-0193-11f2-991f-02f41a0f5e40",
+      "movie_id": 2
+    }
+  content_type: application/json

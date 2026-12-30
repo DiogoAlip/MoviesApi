@@ -1,0 +1,2 @@
+name: Get All Personal
+url: ${API_URL}:${API_PORT}/personal

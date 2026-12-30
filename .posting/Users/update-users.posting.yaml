@@ -1,0 +1,12 @@
+name: Update User
+method: PATCH
+url: ${API_URL}:${API_PORT}/auth/users/:id
+body:
+  content: |-
+    {
+      "password":"Thi5_newPassword"
+    }
+  content_type: application/json
+path_params:
+  - name: id
+    value: 30ceb30c-5bc4-42bf-ad61-f8fc47a07bf0

@@ -1,0 +1,12 @@
+name: Update Personal
+method: PATCH
+url: ${API_URL}:${API_PORT}/personal/:id
+body:
+  content: |-
+    {
+      "biography": "Acclaimed filmmaker known for cerebral storytelling and large-scale practical effects."
+    }
+  content_type: application/json
+path_params:
+  - name: id
+    value: "15"

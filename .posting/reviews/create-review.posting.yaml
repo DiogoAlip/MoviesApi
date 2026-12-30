@@ -1,0 +1,12 @@
+name: Create Review
+method: POST
+url: ${API_URL}:${API_PORT}/reviews
+body:
+  content: |-
+    {
+      "movie_id": 2,
+      "user_id": "7d2e4183-0193-11f2-991f-02f41a0f5e40",
+      "review": "An incredible movie with outstanding performances and unforgettable tension.",
+      "rating": 9.5
+    }
+  content_type: application/json
