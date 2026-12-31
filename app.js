@@ -1,8 +1,7 @@
 import express from "express";
-import { middleware } from "./middleware/middleware.js";
+import { cors } from "./middleware/cors.middleware.js";
 import { createGenresRouter } from "./routes/genres.routes.js";
 import { createMovieRouter } from "./routes/movie.routes.js";
-import { createSeedRouter } from "./routes/seed.routes.js";
 import { createWatchlistRouter } from "./routes/watchlist.routes.js";
 import { createReviewsRouter } from "./routes/reviews.routes.js";
 import { createAuthRouter } from "./routes/auth.routes.js";
@@ -18,29 +17,26 @@ export const createApp = ({
 }) => {
   const PORT = process.env.API_PORT;
 
-  const jsonParser = express.json();
-
   const app = express();
 
   app.disable("x-powered-by");
 
-  app.use(middleware);
+  app.use(cors);
+  app.use(express.json());
 
   const moviesRouter = createMovieRouter({ moviesModel });
-  const seedRouter = createSeedRouter();
   const watchlistRouter = createWatchlistRouter({ watchlistModel });
   const reviewsRouter = createReviewsRouter({ reviewsModel });
   const genresRouter = createGenresRouter({ genresModel });
   const authRouter = createAuthRouter({ usersModel });
   const personalRouter = createPersonalRouter({ personalModel });
 
-  app.use("/movies", jsonParser, moviesRouter);
-  app.use("/genres", jsonParser, genresRouter);
-  app.use("/watchlist", jsonParser, watchlistRouter);
-  app.use("/reviews", jsonParser, reviewsRouter);
-  app.use("/auth", jsonParser, authRouter);
-  app.use("/personal", jsonParser, personalRouter);
-  app.use("/seed", seedRouter);
+  app.use("/movies", moviesRouter);
+  app.use("/genres", genresRouter);
+  app.use("/watchlist", watchlistRouter);
+  app.use("/reviews", reviewsRouter);
+  app.use("/auth", authRouter);
+  app.use("/personal", personalRouter);
 
   app.listen(PORT, (error) => {
     if (error) return console.error(error);

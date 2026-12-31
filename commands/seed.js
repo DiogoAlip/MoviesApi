@@ -18,11 +18,11 @@ export async function seed() {
       data: response,
     };
   } catch (error) {
-    return {
+    console.log({
       success: false,
-      message: error.sqlMessage,
+      message: error.message,
       data: null,
-    };
+    });
   } finally {
     if (conexion) {
       await conexion.end();
